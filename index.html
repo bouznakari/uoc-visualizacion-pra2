@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas del Gironès | Certificación energética de la vivienda</title>
+<meta name="description" content="Explora los certificados energéticos de los 27 municipios del Gironès en 2024 y 2025. Compara antigüedad, calificaciones y demanda de calefacción.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+<script defer src="atlas.js"></script>
+</head>
+<body id="inicio">
+<a class="skip" href="#territorio">Saltar a los datos</a>
+<header><div class="wrap mast">
+<a href="#inicio" class="brand"><svg aria-hidden="true" viewBox="0 0 42 36" width="38"><path fill="#047b82" d="M1 2h13l5 5-5 5H1Z"/><path fill="#efa31d" d="M1 14h23l5 5-5 5H1Z"/><path fill="#cc4239" d="M1 26h34l5 5-5 5H1Z"/></svg> Atlas del Gironès</a>
+<nav aria-label="Capítulos"><a href="#territorio">Territorio</a><a href="#letras">Calificaciones</a><a href="#demanda">Calefacción</a><a href="#metodo">Método y fuentes</a></nav>
+</div></header>
+<main>
+<div class="opening"><div class="wrap hero">
+<div class="lead"><div class="kicker">Vivienda en el Gironès <span>2024 y 2025</span></div>
+<h1>¿Se nota la edad de una vivienda en su etiqueta energética?</h1>
+<p>En los certificados que comparé, las letras <b class="grade f">F</b> y <b class="grade g">G</b> de energía primaria no renovable son más frecuentes en viviendas construidas hasta 1979 que en las de 1980 a 2006. ¿Se mantiene la diferencia si quitamos Girona capital?</p>
+<a class="cta" href="#territorio">Ver el mapa <span aria-hidden="true">↓</span></a></div>
+<img src="onyar.svg" alt="" width="760" height="438">
+</div></div>
+<div class="scope"><div class="wrap strip"><div><strong>27</strong> municipios</div><div><strong>7.838</strong> inscripciones</div><div><strong>5.625</strong> certificados comparables</div></div></div>
+<div id="error" role="alert"></div>
+<section class="wrap" id="territorio" tabindex="-1">
+<div class="part">Territorio</div><h2>¿Dónde se inscribieron más certificados?</h2>
+<p class="intro">Girona y Salt reúnen <b>5.415 de las 7.838 inscripciones</b> (69,1 %). Una vivienda puede aparecer varias veces. Pulsa un municipio o elígelo en la lista. Cambia a «Porcentaje F/G» para ver qué parte de sus certificados comparables recibe una F o una G.</p>
+<div id="controls"></div>
+<div class="mapgrid">
+<div><div class="toolbar"><div id="mapmode" class="switch" role="group" aria-label="Lectura del mapa"><button data-v="vol" aria-pressed="true">Certificados</button><button data-v="fg" aria-pressed="false">Porcentaje F/G</button></div><button class="link" id="regional">Ver comarca</button></div>
+<div id="mapIndicator" data-setting="indicator" class="switch" role="group" aria-label="Indicador F/G del mapa y de H1" hidden><button data-v="primaria" aria-pressed="true">Energía primaria</button><button data-v="emisiones" aria-pressed="false">Emisiones de CO₂</button></div>
+<div id="mapSummary" aria-hidden="true"></div>
+<a class="skipTowns" href="#townSummary">Saltar el mapa e ir a la tabla de municipios</a>
+<div class="carto"><svg id="map" viewBox="0 0 590 440" role="group" aria-label="Municipios del Gironès. También puedes usar el selector de municipio."></svg><div id="tip" hidden></div></div>
+<div id="legend"></div>
+<small>Cartografía del ICGC · 1:250.000 · CC BY 4.0 · Límites generalizados</small></div>
+<div id="card"></div></div>
+<details><summary id="townSummary">Consultar la tabla de los 27 municipios</summary>
+<button type="button" class="link" data-csv="municipios" disabled>Descargar los 27 municipios en CSV</button>
+<div id="municipios"></div></details>
+<div class="notes reviewData">
+<div><h3>Por qué dejé fuera Vidreres</h3>
+<div class="dataLine"><span><b>7.839</b> en el fichero</span><span aria-hidden="true">→</span><span><b>7.838</b> en el Gironès</span></div>
+<p>Al contrastar los códigos con Idescat encontré una inscripción de Vidreres (17213). Tanto en 2024 como en 2025 el municipio pertenecía a la Selva. Por eso retiré esa fila.</p></div>
+<div id="coste" tabindex="-1"><h3>Por qué descarté el coste</h3>
+<div class="dataLine"><span><b>18</b> valores negativos</span><span><b>43</b> ceros</span></div>
+<p>El ICAEN describe una factura anual estimada en euros. El CSV no aclara la escala de <code>cost_anual_aproximat_d_energia</code> ni el significado de esos importes. Sin facturas reales no podía contrastarlos.</p></div></div>
+</section>
+<section id="letras" class="wrap" tabindex="-1"><div class="part">Calificaciones <span>H1</span></div>
+<h2>¿Dónde se nota más la antigüedad?</h2>
+<p class="intro">Comparo pisos y unifamiliares de edificios existentes en dos zonas climáticas, C2 y D2. La primera barra muestra el porcentaje de F y G hasta 1979 y la segunda, de 1980 a 2006. Resto el segundo porcentaje al primero para obtener la diferencia en puntos porcentuales (pp).</p>
+<div id="filters1"></div>
+<div class="follow" id="follow1"></div>
+<div class="activeFilters" id="active1" hidden><span></span><button class="link" type="button">Quitar filtros</button></div>
+<div class="toolbar"><div class="switch" id="indicator" role="group" aria-label="Indicador de calificación"><button data-v="primaria" aria-pressed="true">Energía primaria</button><button data-v="emisiones" aria-pressed="false">Emisiones de CO₂</button></div><b id="h1n"></b></div>
+<p class="fine" id="indicatorNote"></p>
+<div id="alerta"></div><div id="h1" class="pairs"></div>
+<div id="read1" class="reading"></div>
+<a class="jump" href="#seleccion">Cómo pasé de 7.838 inscripciones a 5.625 certificados comparables</a>
+<details><summary>Ver datos de los ocho grupos comparados</summary>
+<button type="button" class="link" data-csv="calificaciones" disabled>Descargar el resumen de H1 en CSV</button>
+<div id="t1"></div></details>
+</section>
+<section id="demanda" class="wrap" tabindex="-1"><div class="part">Calefacción <span>H2</span></div>
+<h2>¿Se necesita más calefacción cuando la vivienda aísla peor?</h2>
+<p class="intro">Cuanto más a la derecha, mayor es la transmitancia (U) y peor aísla la fachada o la ventana. Para compararlas he usado la misma escala de 0 a 6 W/(m²·K). Cuanto más arriba, mayor es la demanda estimada de calefacción, en kWh/(m²·año).</p>
+<div id="filters2"></div>
+<div class="follow" id="follow2"></div>
+<div class="activeFilters" id="active2" hidden><span></span><button class="link" type="button">Quitar filtros</button></div>
+<div class="toolbar"><div class="switch" id="component" role="group" tabindex="-1" aria-label="Componente del edificio"><button data-v="fachada" aria-pressed="true">Fachada</button><button data-v="ventanas" aria-pressed="false">Ventanas</button></div><b id="h2n"></b><a class="jump" href="#read2">Comparar C2 y D2 ↓</a></div>
+<div id="legend2"></div>
+<p class="fine" id="he1Note">La línea discontinua marca la referencia HE1 del Código Técnico de la Edificación. La brecha es la mediana de las diferencias entre U y esa referencia, en W/(m²·K). Superar la línea no implica por sí solo un incumplimiento.</p>
+<p class="fine" id="overflowNote" hidden></p>
+<p class="fine" id="inspectHelp">Pasa el puntero por una celda para ver los datos o púlsala para fijarlos. Con «Explorar celdas» y las flechas puedes recorrerlas por orden de transmitancia y después de demanda. Inicio y Fin saltan a los extremos. Escape cierra el detalle.</p>
+<div class="plots" id="h2"></div>
+<div id="componentPair" hidden></div>
+<div id="read2" class="reading" tabindex="-1"></div>
+<a class="jump" href="#component">Volver a Fachada y Ventanas ↑</a>
+<p>La correlación de Spearman (ρ) compara el orden de los valores sin exigir una relación lineal. Si es positiva, a mayor transmitancia suele corresponder mayor demanda. Usé los pares originales de cada grupo, con un mínimo de 50 y variación en ambas medidas.</p>
+<p>Las franjas verticales aparecen en parte porque se repiten valores de transmitancia. En 5.554 de los 5.625 certificados se usó CE3X. La transmitancia y la demanda pueden compartir datos de cálculo. Que estén relacionadas no demuestra que una cause la otra ni cuánto se ahorraría con una reforma.</p>
+<details><summary>Consultar pares, brechas HE1, correlaciones y recuentos por intervalo</summary>
+<button type="button" class="link" data-csv="calefaccion" disabled>Descargar el resumen de H2 en CSV</button>
+<div id="t2"></div></details>
+</section>
+<section id="metodo" class="wrap" tabindex="-1"><div class="part">Método y fuentes</div><h2>¿Para qué sirve este registro?</h2>
+<div class="closing">
+<div><h3>¿Dónde conviene mirar con más detalle?</h3>
+<p>Una oficina de rehabilitación puede localizar grupos con más F y G y comprobar si hay base para compararlos. En los pisos de D2, al quitar Girona, solo quedan <b>17 certificados antiguos y 31 del segundo periodo</b>. En C2 sí se pueden comparar los dos periodos.</p></div>
+<div><h3>¿Cuánto ahorraría una familia?</h3>
+<p>El registro no lo dice. Aislamiento y demanda pueden compartir datos de cálculo. Para medir el ahorro al cambiar las ventanas harían falta <b>consumos reales antes y después</b> de la obra, con condiciones de uso y clima comparables.</p></div>
+</div>
+<details>
+<summary id="seleccion">De las inscripciones del ICAEN a las dos comparaciones</summary>
+<div class="selectionFlow"><div>
+<p>Partí de 7.839 filas del Institut Català d’Energia (ICAEN). Cada fila recoge la inscripción de un certificado. Apliqué los criterios en este orden y conté cuántas inscripciones quedaban después de cada paso.</p>
+<table class="selectionTable">
+<caption>Selección del Gironès · Inscripciones de 2024 y 2025</caption>
+<thead><tr><th scope="col">Criterio</th><th scope="col">Retiradas</th><th scope="col">Quedan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Municipio del Gironès según Idescat</th><td>1</td><td>7.838</td></tr>
+<tr><th scope="row">Trámite de edificio existente</th><td>553</td><td>7.285</td></tr>
+<tr><th scope="row">Piso en bloque o vivienda unifamiliar</th><td>620</td><td>6.665</td></tr>
+<tr><th scope="row">Zona climática C2 o D2</th><td>5</td><td>6.660</td></tr>
+<tr><th scope="row">Construcción hasta 1979 o de 1980 a 2006</th><td>1.035</td><td>5.625</td></tr>
+</tbody></table></div>
+<div class="notes">
+<div><h3>H1 · Letras</h3><p>Los 5.625 certificados tienen letra válida en ambos indicadores. En energía primaria no renovable, 1.708 reciben una F o una G (30,4 %). En emisiones de CO₂ son 1.127 (20,0 %). De ellos, 1.096 tienen una F o una G en ambos indicadores.</p></div>
+<div><h3>H2 · Pares válidos</h3><p>Para cada componente parto de los mismos 5.625 certificados. Descarté 46 ceros en fachada y quedaron 5.579 pares. En ventanas descarté 46 ceros y cuatro valores de 99.999.999,99. Quedaron 5.575 pares.</p></div>
+</div></div>
+<a href="#letras">Volver a las calificaciones</a>
+</details>
+<div class="notes">
+<div><h3>Trámites y viviendas</h3><p>De las 7.838 inscripciones, 5.356 se deben a una compraventa o un alquiler (68,3 %). El registro no representa a todas las viviendas.</p>
+<p>En el fichero original, 714 referencias catastrales se repiten en 1.631 filas. En 141 de esas referencias cambian tanto la fecha como el motivo de inscripción. Una referencia puede abarcar distintas partes de un inmueble. Por eso conservo los certificados y compruebo qué cambia si uso solo las referencias que aparecen una vez en el fichero original.</p>
+<h3>Cómo leer los avisos</h3><p>Con menos de 20 casos verás solo el recuento. Con 20, un caso cambia la proporción en cinco puntos. Entre 20 y 49 aparece el aviso «Base reducida». A partir de 50 se muestra el resumen descriptivo. Estos límites se aplican a cada grupo al cambiar los filtros y no garantizan que sea representativo.</p></div>
+<div><h3>Por qué se ven los ocho grupos a la vez</h3><p>Con los dos periodos, las dos zonas y los dos tipos de vivienda a la vista se puede comparar sin memorizar el gráfico anterior. El mapa y los gráficos comparten los filtros. «Seguir un grupo» destaca la misma combinación en ambas vistas. Cada indicador conserva su propia base de certificados.</p><p>Comparé pisos y unifamiliares de edificios existentes en C2 y D2. Las letras C y D identifican la zona de invierno. Los dos periodos agrupan las viviendas por antigüedad. Para H1 exigí una letra válida en el indicador elegido. El RIQ es la diferencia entre los percentiles 75 y 25. Para H2 usé los pares válidos de transmitancia y demanda de cada componente.</p>
+<p>Descarté las transmitancias nulas o negativas. En ventanas también excluí el valor 99.999.999,99, que aparece 16 veces en el original y podría indicar un dato ausente. La brecha es U menos la referencia de invierno. El indicador de rehabilitación mezcla trámites distintos y no permite medir el efecto de una obra. <a href="#coste">Por qué descarté el coste anual</a>.</p></div>
+</div>
+<h3>Cómo preparé el atlas</h3>
+<p>Calculé en Python los recuentos, las medianas y las correlaciones de cada selección a partir de los certificados. Así evité promediar las medianas o las correlaciones de los municipios. La web usa JavaScript para actualizar el mapa y los gráficos en SVG con esos resultados. Puedes explorar los ocho grupos sin descargar las referencias catastrales.</p>
+<p>Las cifras de H1 y H2 se han contrastado con el registro preparado para la primera parte. Comprobé los 360 cruces de territorio, motivo y referencia. Si activas el filtro de referencias no repetidas, las tablas indican cuántos casos se retiran.</p>
+<div id="contrasteC2" tabindex="-1">
+<h3>¿Por qué hay más F y G en pisos si la mediana es menor?</h3>
+<p>En la zona C2, un consumo estimado de 230 kWh/(m²·año) corresponde a una F en un piso y a una E en una unifamiliar según las <a href="#escalasC2">escalas de 2015</a>. La F empieza en 212,9 para los pisos y en 272,5 para las unifamiliares.</p>
+<p>Revisé los 2.645 certificados de C2 de la comparación comarcal. Si aplicara esos límites, 21 entrarían o saldrían del grupo F/G. En los 21, las letras de energía y emisiones encajan con la escala del otro tipo de vivienda. El registro no explica por qué. Conservé las letras originales del ICAEN.</p>
+<p>Repetí el cálculo sin esos 21 certificados. En las viviendas construidas hasta 1979, el 50,9 % de los pisos y el 33,5 % de las unifamiliares tienen una F o una G. La mediana sigue siendo menor en los pisos. La misma pauta se mantiene en el segundo periodo.</p>
+<a href="#letras">Volver a las calificaciones</a>
+</div>
+<h3>Fuentes y reutilización</h3>
+<ul class="sources">
+<li><a href="https://analisi.transparenciacatalunya.cat/d/j6ii-t3w2">ICAEN · Certificats d’eficiència energètica d’edificis</a>. Actualización del 02/11/2026, descarga del 04/11/2026. Inscripciones de 2024 y 2025. <a href="https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies">Licencia abierta de Cataluña</a>. <a href="https://icaen.gencat.cat/ca/energia/usos_energia/Antic_edificis-carpeta/page/informe-de-la-despesa-energetica-de-ledifici/">Informe del gasto energético</a>.</li>
+<li>Elaboración propia a partir de Idescat, códigos territoriales a 1 de enero de <a href="https://www.idescat.cat/codis/?id=50&amp;n=9&amp;var=1&amp;lang=es&amp;t=01-01-2024">2024</a> y <a href="https://www.idescat.cat/codis/?id=50&amp;n=9&amp;var=1&amp;lang=es&amp;t=01-01-2025">2025</a>. <a href="https://www.idescat.cat/institut/web/">Condiciones de reutilización</a>.</li>
+<li><a href="https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Geoinformacio-cartografica/Divisions-administratives">ICGC · Divisions administratives</a>. Selección municipal y reducción de precisión. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+<li><a href="https://www.codigotecnico.org/pdf/Documentos/HE/DBHE.pdf">Código Técnico de la Edificación · DB HE</a>, tabla 3.1.1.a-HE1. <a href="https://www.boe.es/eli/es/rd/2021/06/01/390">Real Decreto 390/2021</a>.</li>
+<li id="escalasC2" tabindex="-1"><a href="https://cdn-portal-miteco-stage.adobecqms.net/content/dam/miteco/es/energia/files-1/Eficiencia/CertificacionEnergetica/DocumentosReconocidos/documentos-reconocidos/normativamodelosutilizacion/20151123-Calificacion-eficiencia-energetica-edificios.pdf#page=25">Calificación de la eficiencia energética de los edificios</a>. Versión 1.1, noviembre de 2015. Anexo IV, tablas IV.1 y IV.3, zona C2 peninsular, páginas 26 y 30.</li>
+</ul>
+</section></main>
+<footer><div class="wrap toolbar"><span>Atlas del Gironès · Visualización de datos · UOC</span><a href="https://github.com/bouznakari/uoc-visualizacion-pra2">Código, datos agregados y licencias</a><a href="#inicio">Volver arriba ↑</a></div></footer>
+<div id="live" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+</body></html>
