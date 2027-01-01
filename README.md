@@ -77,4 +77,87 @@ En H2, la mediana de U, la mediana de la diferencia U menos HE1 y la proporción
 
 Los indicadores parten de los datos documentados en [Fuentes y licencias](DATA_LICENSES.md). La web distribuye agregados. El umbral de cobertura es descriptivo y no constituye una garantía de anonimato.
 
-Código bajo [licencia MIT](LICENSE).
+## Uso de inteligencia artificial
+
+Durante la fase de diseño del Atlas del Gironès utilicé Gemini (Google) para explorar alternativas de representación visual, resolver dudas conceptuales y plantear prototipos de interacción. Las consultas se realizaron mediante ejemplos ficticios, sin facilitar registros individuales del conjunto de datos.
+
+### Diseño del mapa territorial
+
+**Objetivo.** Valorar diferentes formas de representar municipios con poca superficie y un número elevado de certificados.
+
+**Prompt utilizado.**
+¿Qué alternativas de diseño permitirían destacar municipios pequeños en un mapa comarcal sin distorsionar su superficie? Explica las ventajas y limitaciones de cada opción.
+
+**Respuesta obtenida.** Gemini propuso utilizar símbolos proporcionales, etiquetas externas y líneas guía para facilitar la identificación de los municipios.
+
+**Revisión y aplicación.** Valoré las alternativas teniendo en cuenta la distribución territorial del Gironès. Elegí los círculos proporcionales para facilitar la identificación de municipios como Salt y mantener la geometría original del mapa.
+
+### Calificaciones energéticas y tamaño de las muestras (H1)
+
+**Objetivo.** Explorar cómo comunicar las limitaciones de las comparaciones cuando hay pocos certificados disponibles.
+
+**Prompt utilizado.**
+¿Cómo podría distinguir visualmente una categoría con datos insuficientes de otra con una muestra reducida en un gráfico de barras, sin depender exclusivamente del color?
+
+**Respuesta obtenida.** Gemini sugirió combinar tramas, contornos discontinuos y etiquetas explicativas para diferenciar ambos estados.
+
+**Revisión y aplicación.** Adapté estas alternativas a los criterios de cobertura definidos para el análisis. Comprobé su funcionamiento al excluir Girona capital, cuando los pisos de D2 quedan con 17 certificados del primer periodo y 31 del segundo.
+
+### Aislamiento y demanda de calefacción (H2)
+
+**Objetivo.** Comparar alternativas para representar la relación entre transmitancia térmica y demanda de calefacción.
+
+**Prompt utilizado.**
+¿Qué ventajas e inconvenientes presenta un gráfico de dispersión frente a una representación mediante celdas agrupadas cuando existe una concentración elevada de observaciones superpuestas?
+
+**Respuesta obtenida.** Gemini explicó las diferencias entre ambas representaciones y propuso explorar la agrupación por intervalos para facilitar la lectura de las zonas con mayor concentración de casos.
+
+**Revisión y aplicación.** Evalué la propuesta atendiendo a la distribución de las observaciones y a la necesidad de comparar grupos con tamaños diferentes. Opté por representar los datos mediante celdas y mostrar tanto el número de casos como su porcentaje dentro del grupo.
+
+### Interactividad y accesibilidad
+
+**Objetivo.** Explorar alternativas de navegación que permitieran consultar los gráficos sin depender del ratón.
+
+**Prompt utilizado.**
+Propón un prototipo conceptual de navegación mediante teclado para una visualización interactiva basada en celdas. Describe cómo consultar los valores y desplazarse entre observaciones.
+
+**Respuesta obtenida.** Gemini propuso utilizar las flechas de dirección, indicadores de foco visibles y tablas alternativas para consultar los valores representados.
+
+**Revisión y aplicación.** Adapté la propuesta al inspector de celdas y comprobé el desplazamiento mediante teclado, la visibilidad del foco y el acceso a las tablas de datos.
+
+### Organización de la presentación
+
+**Objetivo.** Explorar diferentes recorridos narrativos para presentar la visualización dentro del tiempo disponible.
+
+**Prompt utilizado.**
+Propón distintas estructuras narrativas para presentar en cinco minutos una visualización interactiva sobre vivienda y eficiencia energética, sin redactar el guion ni formular conclusiones.
+
+**Respuesta obtenida.** Gemini planteó comenzar con una pregunta concreta, introducir progresivamente las interacciones y terminar explicando las limitaciones del análisis.
+
+**Revisión y aplicación.** Organicé la presentación alrededor de la comparación entre viviendas de distintas épocas y del efecto de excluir Girona capital. Seleccioné las interacciones que permitían explicar los resultados y preparé la exposición oral.
+
+## Referencias bibliográficas
+
+### Fuentes de datos y cartografía
+
+- Institut Cartogràfic i Geològic de Catalunya. (2026). *Divisions administratives* [Mapa, escala 1:250.000]. [ICGC](https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Geoinformacio-cartografica/Divisions-administratives).
+- Institut Català d’Energia. (s. f.). *Informe de la despesa energètica de l’edifici*. [Generalitat de Catalunya](https://icaen.gencat.cat/ca/energia/usos_energia/Antic_edificis-carpeta/page/informe-de-la-despesa-energetica-de-ledifici/).
+- Institut Català d’Energia. (2026, 2 de noviembre). *Certificats d’eficiència energètica d’edificis* [Conjunto de datos]. Dades Obertes de Catalunya. Recuperado el 4 de noviembre de 2026 de [Dades Obertes](https://analisi.transparenciacatalunya.cat/d/j6ii-t3w2).
+- Institut d’Estadística de Catalunya. (s. f.-a). *Codis territorials i d’entitats. Municipis a 1 de gener de 2024* [Tabla]. [Idescat](https://www.idescat.cat/codis/?id=50&n=9&var=1&lang=es&t=01-01-2024).
+- Institut d’Estadística de Catalunya. (s. f.-b). *Codis territorials i d’entitats. Municipis a 1 de gener de 2025* [Tabla]. [Idescat](https://www.idescat.cat/codis/?id=50&n=9&var=1&lang=es&t=01-01-2025).
+
+### Referencias técnicas y normativas
+
+- *Calificación de la eficiencia energética de los edificios*. (2015, noviembre). Versión 1.1. Anexo IV, tablas IV.1 y IV.3. [Documento reconocido para la certificación energética de edificios](https://cdn-portal-miteco-stage.adobecqms.net/content/dam/miteco/es/energia/files-1/Eficiencia/CertificacionEnergetica/DocumentosReconocidos/documentos-reconocidos/normativamodelosutilizacion/20151123-Calificacion-eficiencia-energetica-edificios.pdf#page=25).
+- Ministerio de Vivienda y Agenda Urbana. (2022, 14 de junio). *Documento básico HE. Ahorro de energía* [Texto consolidado]. [Código Técnico de la Edificación](https://www.codigotecnico.org/pdf/Documentos/HE/DBHE.pdf).
+- *Real Decreto 390/2021, de 1 de junio, por el que se aprueba el procedimiento básico para la certificación de la eficiencia energética de los edificios*. Boletín Oficial del Estado. [BOE](https://www.boe.es/eli/es/rd/2021/06/01/390).
+
+### Herramientas de inteligencia artificial generativa
+
+- Google. (2026). *Gemini* [Modelo de inteligencia artificial generativa]. https://gemini.google.com/
+
+Las consultas realizadas, sus objetivos, las respuestas obtenidas y el proceso de revisión se detallan en el apartado «Uso de inteligencia artificial» de este documento.
+
+## Licencias
+
+El código fuente se distribuye bajo [licencia MIT](LICENSE). Los datos y la cartografía conservan las condiciones de reutilización establecidas por sus respectivos organismos de origen, detalladas en [Fuentes y licencias](DATA_LICENSES.md).
